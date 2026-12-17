@@ -98,6 +98,8 @@ footer a { color: var(--muted); }
 .msec b, .msec strong { color: var(--ink); font-weight: 600; }
 .kbd { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font-size: 14px; color: var(--ink); white-space: nowrap; }
 .mrow { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; margin-top: 18px; }
+.mrow.wide { grid-template-columns: 1fr; }
+.mrow.wide .figs { flex-wrap: wrap; }
 .figs { display: flex; gap: 18px; align-items: flex-start; }
 .fig { margin: 0; width: 200px; flex: none; }
 .fig img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1px rgba(255,255,255,0.28)) drop-shadow(0 18px 28px rgba(0,0,0,0.5)); }
