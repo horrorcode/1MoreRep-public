@@ -112,8 +112,8 @@ header.top { padding: 10px 0; }
 </header></div></div>
 <main class="wrap prose">
 <h1>Privacy policy</h1>
-<p>Last updated: 28 November 2026</p>
-<p>1 More Rep is a workout logging app. It stores everything on your phone. We do not collect, sell or share your personal data.</p>
+<p>Last updated: 26 December 2026</p>
+<p>1 More Rep is a workout logging app. You sign in with a Google account, your data is stored on your phone, and you can log workouts offline. Data leaves your phone only as described below. We do not sell your data and the app shows no ads.</p>
 
 <h2>What the app stores on your phone</h2>
 <ul>
@@ -122,22 +122,28 @@ header.top { padding: 10px 0; }
 <li>Gyms you add, including a saved location, and photos you take of equipment.</li>
 <li>Your settings, such as unit and theme.</li>
 </ul>
-<p>This data stays on your device. It is not sent to us or to anyone else.</p>
 
-<h2>Location</h2>
-<p>If you allow it, the app reads your location on your phone to tell when you are at a gym you saved. The location is not sent anywhere.</p>
+<h2>Account</h2>
+<p>The app requires you to sign in with your Google account. Sign-in is handled by Google Firebase Authentication, which stores your account's email address, name, profile picture and a user ID. We use it only to find your backup. We never see your Google password.</p>
+
+<h2>Cloud backup</h2>
+<p>The app automatically backs up its database to Google Firebase Storage, under your user ID. The backup contains your plans, workouts, ratings and notes (including pain entries), profile details and weigh-ins, gyms with their saved locations, and settings. Equipment photos are not included. The backup is used only to restore your data.</p>
+
+<h2>Usage data (only if you accept)</h2>
+<p>On first launch the app asks whether you want to share usage data. If you accept, the app uses Google Analytics for Firebase to record that a workout was started, finished or cancelled, and whether it followed a plan. Google also collects technical data with it, such as an app instance ID, device model, operating system and approximate location derived from your IP address. Your weights, exercises, plans and body data are not sent. You can turn this off at any time under Library &gt; Profile &gt; Share usage data.</p>
+
+<h2>Location and maps</h2>
+<p>If you allow it, the app reads your location to tell when you are at a gym you saved. When you choose a gym's location, the app shows a map from Google Maps, and Google receives the data needed to display it. A saved gym location is part of your backup.</p>
 
 <h2>Camera</h2>
 <p>The camera is used only when you choose to take a photo of a machine. The photo is stored on your phone.</p>
 
-<h2>No analytics, no ads</h2>
-<p>The app does not include advertising or analytics that track you.</p>
-
 <h2>Purchases</h2>
 <p>If the app offers paid features, the purchase is handled by Google Play. We do not see your payment details.</p>
 
-<h2>Deleting your data</h2>
-<p>You can delete everything by clearing the app's data in your phone's settings or by uninstalling the app.</p>
+<h2 id="delete">Deleting your account and data</h2>
+<p>To delete your account and cloud backup, open Library &gt; Profile &gt; Delete account in the app. You can also send an email to <a href="mailto:rene@egevej44.dk?subject=Delete%20my%201%20More%20Rep%20account">rene@egevej44.dk</a> from the email address you signed in with. We delete the account and the backup within 30 days.</p>
+<p>To delete the data on your phone, clear the app's data in your phone's settings or uninstall the app.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children under 13.</p>
