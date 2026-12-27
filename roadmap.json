@@ -1,5 +1,12 @@
 [
  {
+  "title": "Feedback cannot be changed when progression is % of max",
+  "epic": "Plans",
+  "column": "planned",
+  "text": "Problem\n\"Feedback\" and \"% of max\" progression are mixed up. When a plan uses % of max, the feedback cannot be changed.\n\nSteps to reproduce\n1. Open a plan that uses % of max.\n2. Try to change the feedback.\n\nActual result\nThe feedback cannot be changed.\n\nExpected result\nThe feedback can also be changed when the plan uses % of max, and it does not change how the % of max weights are calculated.",
+  "number": 92
+ },
+ {
   "title": "Day 1",
   "epic": "Plans",
   "column": "planned",
