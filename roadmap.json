@@ -1,0 +1,632 @@
+[
+ {
+  "title": "Sign in with Google or Apple",
+  "epic": "Foundations",
+  "column": "planned",
+  "text": "As a user, I want to sign in with my Google or Apple account, so that I don't need to create or remember another password.\n\n- The sign-in screen offers Continue with Google on Android and iOS, and Continue with Apple on iOS.\n- Tapping a button opens the provider's own sign-in sheet. The app never sees or stores a password.\n- After a successful sign-in, I land on Home. The app remembers me, so I am not asked to sign in again on the next launch.\n- The app stores the provider's user ID and my name. Email is optional, because Apple may hide it behind a relay address.\n- If I cancel the sign-in sheet, I return to the sign-in screen with no error.\n- If sign-in fails (for example, no connection), a toast explains what went wrong and I can try again.\n- Profile shows which account I am signed in with and has a Sign out button. Signing out returns me to the sign-in screen.\n- The sign-in screen uses the design tokens, so it follows light and dark mode (F-1).",
+  "number": 90
+ },
+ {
+  "title": "Plate loader",
+  "epic": "Workout",
+  "column": "testing",
+  "text": "As a user, I want to see which plates go on each side of the bar for every set, so that I can load the bar quickly and never have to pull plates off to go up.\n\n- Exercises that use a bar show a small loaded-bar icon next to the exercise name. Tapping it opens a sheet titled with the exercise name.\n- The sheet states the bar weight and a hint: plates per side, inside first. Going up you only add plates; going down the outer ones come off.\n- Fetch before you start (per side) lists one chip per plate size, with its color dot and a count like 2 × 20, showing the most of each plate needed at any one time, biggest first. If no plates are needed it says Empty bar only.\n- There is one card per set: Set number, the weight in kg and the set type. On the right it shows what changes from the set before, in green for plates to add (+) and in red for plates to take off (−), or No change. The first set shows Load followed by its plates, or Empty bar.\n- Under each set is a drawing of one side of the bar with the plates in order, inside first, in their gym colors. Sets that are already done are dimmed.\n- Plates and their colors come from the gym's plates (G-7). With no gym or no plates listed, the app uses 25, 20, 15, 10, 5, 2.5 and 1.25 kg.\n- Each set keeps as much of the previous set's plates as fits and fills the rest with the biggest plates that make the weight exact. If the plates in the gym cannot make a weight exactly, the card says it cannot be made exactly with the plates.\n- The sheet only reads the workout. It never changes a weight, a set or a rating.",
+  "number": 89
+ },
+ {
+  "title": "Number format",
+  "epic": "Fun Facts",
+  "column": "done",
+  "text": "As a user, I want numbers that are easy to read, so that the jokes land.\n• 100 and above: rounded, with thousands separators. 10 to 100: one decimal. 1 to 10: two decimals. Below 1: a percentage, for example \"27%\". Below 0.01: a fraction such as \"1/18,000\".",
+  "number": 88
+ },
+ {
+  "title": "Weekly rotation",
+  "epic": "Fun Facts",
+  "column": "done",
+  "text": "As a user, I want new facts each week, so that there is a reason to come back.\n• The 200 facts are put in a fixed shuffled order once, and the page shows 20 at a time: batch number = (weeks since Monday 1 January 2024) mod 10.\n• A new batch starts every Monday. The ten batches repeat after ten weeks, and no fact appears twice within a cycle.",
+  "number": 87
+ },
+ {
+  "title": "The 200 facts",
+  "epic": "Fun Facts",
+  "column": "done",
+  "text": "As a user, I want a big variety, so that it does not get stale.\n• Weight facts: the user's lifted volume (weight × reps) compared with the weight of an object. Volumes: total, bench, squat, deadlift (including Romanian), leg press, overhead press, rows, hip thrust, curls, lateral raise, pushdown, lat pulldown, calf raise, leg curl, all pushing, all leg work, all pulling, the heaviest set, and the biggest workout.\n• Time facts: gym time, rest time between sets, and time holding a weight (3 seconds per rep) compared with the length of films, episodes, songs and matches.\n• Distance facts: total reps × 0.6 m compared with the height of buildings and mountains.\n• Count facts: sets completed, reps counted, workouts logged and different exercises tried.\n• Every comparison object is used in exactly one fact across all 200, so no object repeats. Each object has its own joke.\n• The objects, weights and jokes are in the mockup source (lists FUNITS, TUNITS and DUNITS). Each weight comes from an approximate real figure, for example a Tiger I tank 57,000 kg and an African elephant 6,000 kg.\n• For each volume, the app picks the objects whose result is a sensible number, so a squat total is not compared with a pyramid.",
+  "number": 86
+ },
+ {
+  "title": "Fun Facts tab",
+  "epic": "Fun Facts",
+  "column": "done",
+  "text": "As a user, I want a light-hearted page about my training, so that the app is fun to open.\n• The fifth tab in the bar is Fun Facts with a star icon. The page title is Fun Facts.\n• Under the title a line reads \"This week's 20 facts, set 1 of 10 (200 in total). A new batch arrives on Monday 23 November.\"\n• Each fact is a card: a small grey title (for example \"Tiger I tanks benched\"), a big number, and one or two sentences.\n• Numbers use the user's real data and change as the user trains.",
+  "number": 85
+ },
+ {
+  "title": "Profile page",
+  "epic": "Body weight and Profile",
+  "column": "done",
+  "text": "As a user, I want to keep my details and settings in one place, so that the app can use them.\n• Library has a Profile row. Under its name it shows a summary such as \"34 years · 182 cm · 83.6 kg\", or \"Your details and settings\".\n• Gender: Male or Female. Tapping the chosen one again clears it.\n• Birthday: a date picker that does not allow future dates. The age is calculated from it.\n• Height in centimetres, with the number pad.\n• Current weight in the chosen unit. Changing it adds or replaces today's weigh-in (BP-1), so both always agree.\n• Unit: kg or lbs (F-2). Theme: System, Light or Dark (F-1).\n• Changes save as I make them. The page has a back label \"‹ Library\".",
+  "number": 84
+ },
+ {
+  "title": "Body weight page",
+  "epic": "Body weight and Profile",
+  "column": "done",
+  "text": "As a user, I want a page to log my weight, so that Progress can show how it changes.\n• Library has a Body weight row showing the latest weight and date, for example \"83.6 kg · 16 Nov\", or \"Log your weight\".\n• The page shows a Current weight card with the latest weight and its date, then \"All weigh-ins\" newest first. Each row shows the weight, the date and the change from the previous entry, such as \"-0.2 kg\".\n• The + button opens a sheet with a Date (default today) and a Weight field in the chosen unit, using the number pad. ✓ saves. Saving without a date or a weight says \"Add a date and a weight\".\n• Tapping a row opens the same sheet to change it, with a Delete entry button.\n• There is one entry per date. Saving a date that already has an entry replaces it. Entries stay sorted by date.\n• The newest entry becomes the Current weight in the Profile.",
+  "number": 83
+ },
+ {
+  "title": "Pain tab",
+  "epic": "Progress",
+  "column": "done",
+  "text": "As a user, I want to see where I get pain and how often, so that I can adjust my training.\n• A bar chart of pain entries per month with the total count.\n• \"Most often\": each muscle or joint with its count, the date of the last time, and a bar relative to the highest count, most frequent first.\n• \"All entries\": every pain entry newest first with the name, Muscle or Joint, the exercise, the note and the date. Tapping one opens that workout (HI-2).\n• With no pain it says to add pain from the workout menu.",
+  "number": 82
+ },
+ {
+  "title": "Exercises tab",
+  "epic": "Progress",
+  "column": "done",
+  "text": "As a user, I want to see each exercise's progress and how often I train, so that I can spot stalls.\n• First a bar chart of training days per month, with the current month's count, for example \"12 days\", and the difference to the previous month. Days with several workouts count once. A month in progress counts the days so far.\n• Then every exercise with at least two sessions: the name, \"Equipment · N sessions\", the latest weight and the change since the first session.\n• Tapping a row opens that exercise's two graphs (X-5). Only one is open at a time.\n• Progress is per exercise. Using different machines for the same exercise is not told apart.",
+  "number": 81
+ },
+ {
+  "title": "Max tab",
+  "epic": "Progress",
+  "column": "done",
+  "text": "As a lifter, I want to see my 1 rep max progress, so that I can see if I am getting stronger.\n• Buttons for Bench press, Back squat, Deadlift and Overhead press.\n• A line \"Max now 162.5 kg · goal 200 kg\" (no goal for Overhead press).\n• A graph of the estimated 1RM of the chosen lift per session, from the best set of each session, with the latest value and the change since the first.\n• With fewer than two sessions it says there is not enough history yet.",
+  "number": 80
+ },
+ {
+  "title": "Body weight tab",
+  "epic": "Progress",
+  "column": "done",
+  "text": "As a user, I want to see my weight over time, so that I know where I am going.\n• A line graph of all weigh-ins with the latest weight and the change since the first, for example \"-1.2 kg since 5 Oct\".\n• With fewer than two weigh-ins it says to log weight in Library, Body weight.\n• Entering weights is not done here (BP-1).",
+  "number": 79
+ },
+ {
+  "title": "Progress tabs",
+  "epic": "Progress",
+  "column": "done",
+  "text": "As a user, I want my progress split by topic, so that I find what I want quickly.\n• A back label \"‹ Library\", the title Progress, and a segmented control with four tabs: Body weight, Max, Exercises and Pain.\n• Switching tabs scrolls the page back to the top.",
+  "number": 78
+ },
+ {
+  "title": "What is saved for a workout",
+  "epic": "History",
+  "column": "done",
+  "text": "As a developer, I want a clear record, so that history, graphs, progression and the calendar all read from the same data.\n• Workout: id, date and time, name, plan, plan week number, week type, duration in minutes, gym, pain entries.\n• Per exercise: name, machine used, rating, and the done sets with weight, reps, set type, an AMRAP flag and the unit.\n• Pain entry: Muscle or Joint, the name, the note and the exercise.\n• From the saved sets the app derives per-exercise history (X-4, W-5), 1RM estimates, volume and training days. Free logs have no plan and no week.\n• A workout with no done set is not saved.",
+  "number": 77
+ },
+ {
+  "title": "Week summary detail",
+  "epic": "History",
+  "column": "done",
+  "text": "As a user, I want to open a deload, AMRAP or rest week, so that I can see how that week went.\n• The same sheet shows the week's date, plan, week number, pill, and totals such as \"5 workouts · 126 sets · 53,498 kg\".\n• AMRAP week: a \"New max\" table (Lift, Before, After), or \"No new max this week\", followed by one table per lift with the AMRAP sets of the week.\n• Deload week: the list of that week's workouts with date, sets and minutes.\n• Rest week: \"No training this week. Time to recover.\"",
+  "number": 76
+ },
+ {
+  "title": "Workout detail",
+  "epic": "History",
+  "column": "done",
+  "text": "As a user, I want to open a workout and see exactly what I did, so that I can learn from it.\n• A tall sheet with Close (green, left) and the workout name as the title.\n• The top shows date, plan, week and week type pill, then \"23 sets · 61 min · 5,925 kg\" (total volume).\n• If there was pain, a Pain box lists each entry: the name, Muscle or Joint, \"During <exercise>\" and the note.\n• Then one block per exercise: name, \"Equipment · N sets\", the colored difficulty label, and a table with the columns # / KG / REPS / 1RM.\n• 1RM per set is weight × (1 + reps ÷ 30), shown with one decimal, and just the weight for 1 rep. Sets without weight show a dash.\n• A colored dot before the set number marks warm-up (grey), top (green), back-off (blue) and AMRAP (white) sets.\n• Close returns to wherever it was opened from: the Workout tab, the calendar or the Progress pain list.",
+  "number": 75
+ },
+ {
+  "title": "Workout history list",
+  "epic": "History",
+  "column": "done",
+  "text": "As a user, I want a list of my earlier workouts under the plan card, so that I can look back.\n• The list sits under the plan card on the Workout tab, newest first.\n• A workout row shows the name, a week type pill (Deload, AMRAP) and a small red dot when it had pain, then \"date · plan · Week N\". On the right it shows the number of sets and the minutes, and an arrow.\n• A free log shows its name \"Workout\" and no plan or week.\n• Week summary rows (HI-3) are mixed into the list at the date the week ended, with a dashed outline.\n• Tapping any row opens its detail.",
+  "number": 74
+ },
+ {
+  "title": "Week completion",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a user, I want the plan to move to the next week when this one is done, so that the cycle runs by itself.\n• When the week is finished, the plan moves to week + 1. After the last week it goes to week 1 and adds one to \"cycles done\". The next workout starts at day 1.\n• For deload, AMRAP and rest weeks a row is added to the history: \"Deload week 4 complete\", \"AMRAP week 8 complete\" with the max changes (for example \"Bench press max 160 → 162.5 kg\" or \"No new max\"), or \"Rest week 4 complete\".\n• Rest weeks end with the \"Next week\" button (H-9) instead of a workout.\n• Normal weeks add no summary row.",
+  "number": 73
+ },
+ {
+  "title": "Max update at the end of an AMRAP week",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a lifter, I want my maxes to follow my AMRAP results, so that goals and weights stay true.\n• The estimate is weight × (1 + reps ÷ 30), and just the weight for 1 rep. The best estimate per lift in the week is used and rounded to the nearest 2.5 kg.\n• The check runs when the last session of the week is saved, not before. A week is finished when the number of finished plan workouts since the week started equals the number of days in the plan. Skipped days do not count.\n• A max only goes up. If the new value is not higher, the max stays.\n• When a max changes, Home goal rings update and all % of max plans recalculate their weights.\n• A toast says \"AMRAP week complete. Bench press max 195 kg\". If nothing went up the toast says \"Week complete\".",
+  "number": 72
+ },
+ {
+  "title": "AMRAP sets",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a lifter, I want one set per main lift to go to failure in the AMRAP week, so that the app can measure my strength.\n• In an AMRAP week, every exercise linked to a max (Bench, Squat, Deadlift, Press) gets one AMRAP set: the last top set, or the last set when there is no top set.\n• The set is labeled \"AMRAP set · as many reps as you can\". I log the weight and the reps I managed.",
+  "number": 71
+ },
+ {
+  "title": "Using the stored result",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a user, I want the next workout prefilled, so that I do not retype weights.\n• The next workout of that exercise starts with the stored weight and the plan's sets plus the extra or missing set.\n• In a plan with % of max progression the percent table decides the weights, and ratings do not change them.\n• An exercise that was not rated keeps its previous stored result.",
+  "number": 70
+ },
+ {
+  "title": "Rating actions",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a user, I want each rating to do exactly one thing, so that progression is predictable.\n• When a workout is saved, each rated exercise is updated using its rating's action and the working weight of that session. The working weight is the heaviest done set that was not a warm-up.\n• Next weight up: weight up one step. Extra sets back to 0.\n• Next weight down: weight down one step. Extra sets back to 0.\n• No change: the working weight is kept as the starting weight. Extra sets stay.\n• Add a set: one extra set at the same weight, up to one extra. If there is already one extra set, the weight goes up one step and the extra set goes away. If one set is missing, the set comes back.\n• Remove a set: one set fewer at the same weight, down to one fewer than planned and never below 1 set. If one set is already missing, the weight goes down one step and the set comes back.\n• Sets never go more than one above or below the plan, and any weight change puts the sets back to the plan.",
+  "number": 69
+ },
+ {
+  "title": "Weight steps",
+  "epic": "Feedback progression and AMRAP",
+  "column": "done",
+  "text": "As a user, I want weights to move to the next weight my equipment really has, so that suggestions are always loadable.\n• Machine, cable tower or dumbbell rack with a weight list: next weight up is the next larger value in the list, next weight down is the next smaller. If the weight is not in the list, it moves to the nearest value above or below. At the top or bottom of the list it stays.\n• Bar exercises (Barbell, Smith machine, Trap bar, EZ bar): the step is twice the smallest plate in the gym, for example 1.25 kg plates give 2.5 kg.\n• No equipment data (no gym, no matching machine, no plates, dumbbells without a list): 2.5 kg, or 5 lbs when the unit is lbs.\n• An exercise with no weight (body weight) keeps weight 0. Only its sets can change.\n• Cable and dumbbell exercises use the gym's equipment of that type when no machine has the exercise's name.",
+  "number": 68
+ },
+ {
+  "title": "Logged workout without a plan",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to log a workout that is not in my plan, so that all my training is recorded.\n• The workout starts empty with a hint, and the + button adds exercises through the finder (P-16). Each added exercise starts with 3 sets of 10 reps.\n• Everything in W-4 to W-17 works the same.\n• It saves as a workout named \"Workout\" with a green calendar dot. It does not move the plan forward and does not change progression.",
+  "number": 67
+ },
+ {
+  "title": "Pain",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to note pain during a workout, so that I can see patterns later.\n• \"Add pain\" opens a sheet with a Muscle or Joint switch and one list of chips: the 18 muscles, or the joints Neck, Shoulder, Elbow, Wrist, Spine, Hip, Knee and Ankle. I pick one, can type a note of up to 120 characters, and save with ✓. Saving without a pick says \"Pick a muscle\" or \"Pick a joint\".\n• The entry remembers the exercise it was added on. Several entries are allowed.\n• Each entry shows as a chip under the workout title (a red dot, the name and Muscle or Joint). Tapping a chip reopens the sheet to change it or delete it.\n• Pain is saved with the workout (HI-2) and shows in the calendar and Progress.",
+  "number": 66
+ },
+ {
+  "title": "Rest timer",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want a rest timer between sets, so that I rest the right amount.\n• A bar above the tab bar uses the popup colors with a thin border. It shows a green progress ring that empties as time passes, the label \"Rest\", the time in larger text, a \"+30 s\" button and a Skip button.\n• +30 s adds 30 seconds to the time and stretches the ring. Skip ends the rest.\n• When the time runs out, the bar stays, the time turns red and counts up as \"+0:05\". +30 s then starts a fresh 30 second countdown. Ticking the next set starts a new rest.\n• The bar shows only on the Workout tab.",
+  "number": 65
+ },
+ {
+  "title": "Cancel the workout",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to discard a workout, so that a mistaken start leaves nothing behind.\n• Cancel workout asks \"Cancel workout?\" with Discard workout and Keep going.\n• Discard throws away everything logged, including pain, adds no calendar dot or history, and opens Home.",
+  "number": 64
+ },
+ {
+  "title": "Workout menu",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want the extra actions in one place, so that the screen stays clean.\n• A \"⋯\" button at the top right opens a sheet in two boxes. First box: Add set, Skip exercise and Add pain, each showing the exercise name. Second box: Finish workout and Cancel workout.\n• Cancel workout is written in red. Add set and Skip exercise are hidden when the current exercise is skipped or there is none.",
+  "number": 63
+ },
+ {
+  "title": "Finish the workout",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want the workout to save itself when I am done, so that I do not need a finish step.\n• When every exercise is rated or skipped, the workout is saved: a history entry with its sets and pain, one dot on today's calendar day, the plan moves to the next day, and a toast says \"Workout saved\". Home opens.\n• Epic 8 describes what happens when this was the last day of the week.\n• \"Finish workout\" in the menu ends it early and saves what was logged. It is blocked with \"No sets logged yet\" while no set is done.",
+  "number": 62
+ },
+ {
+  "title": "Rate the exercise",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to say how hard an exercise was, so that the next workout adjusts.\n• When every set of an exercise is done, \"All sets done. How hard was it?\" shows the plan's ratings (Easy, Just right, Hard, Too hard by default), each with its next-time action.\n• Choosing one marks the tab with a ✓, saves the rating, and moves to the next exercise that is not rated or skipped.",
+  "number": 61
+ },
+ {
+  "title": "Skip an exercise",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to skip an exercise, so that a busy machine does not block my workout.\n• \"Skip exercise\" in the menu marks the current exercise skipped, stops the rest timer, and moves to the next exercise that is not rated or skipped.\n• The tab says \"Skipped\" in a dimmer style and the page offers \"Undo skip\". A skipped exercise gets no rating.",
+  "number": 60
+ },
+ {
+  "title": "Add and remove sets",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to change the number of sets on the spot, so that I can do one more or stop early.\n• \"Add set\" in the menu adds a set after the last one, copying its weight, reps and type. If the exercise had a rating, the rating is cleared.\n• Swiping a set row right shows a Remove set strip, and a long swipe removes it. A short swipe snaps back. An exercise always keeps at least one set, otherwise a toast says \"An exercise needs at least one set\".\n• Swiping can start on the weight or reps boxes without opening the number pad. A tap still opens it.",
+  "number": 59
+ },
+ {
+  "title": "Set type labels",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a lifter, I want warm-up, top, back-off and AMRAP sets labeled, so that I know what each set is for.\n• A small grey label with a colored dot appears before each group: Warm-up (grey), Top set (green), Back-off (blue), Working sets, and \"AMRAP set · as many reps as you can\" (white).\n• An exercise with only normal working sets shows no labels, so its layout is the plain list.\n• Set numbers run 1 to N across the groups.",
+  "number": 58
+ },
+ {
+  "title": "Sets in order",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a lifter, I want to be unable to tick sets out of order, so that my log matches what I did.\n• A set can only be completed when all earlier sets of that exercise are done. Otherwise nothing changes and a toast says \"Complete set N first\".\n• A set can only be unticked when no later set is done. Otherwise a toast says \"Undo the later sets first\".",
+  "number": 57
+ },
+ {
+  "title": "Log a set",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to log weight and reps with a tap, so that logging takes seconds.\n• Each set row shows the set number, a weight field, a reps field and a check button. The weight and reps fields open the number pad (F-3). The weight quick-pick is the machine's weight stack when it has one.\n• Ticking a set starts the rest timer (W-16), except for the last set of an exercise.\n• Weight units follow the equipment: the machine's unit, or the gym's plate unit for bar exercises, otherwise kg.",
+  "number": 56
+ },
+ {
+  "title": "Machine choice",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to say which machine I used, so that weights and steps are right.\n• If more than one piece of equipment in the gym has the exercise's name, a Machine row opens a popup to choose, showing supplier and type.\n• An exercise that uses Cables or Dumbbells takes the gym's equipment of that type, so its weight list is available for the number pad and steps.",
+  "number": 55
+ },
+ {
+  "title": "Exercise page tabs",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want more than the sets, so that I can check last time, how to do it, and my progress.\n• Four tabs: Sets, History, Guide, Progress.\n• History: \"Last time in Legs\" shows the previous session of this exercise on the same plan day. Without a plan day it shows \"Last time\". Below it are earlier sessions, each with date, summary, a colored difficulty label and a week type pill, and rows expand one at a time to show the sets.\n• Guide: primary, secondary muscles and equipment, then the numbered steps (X-3).\n• Progress: the two graphs from X-5.",
+  "number": 54
+ },
+ {
+  "title": "Exercise tabs",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to jump between exercises, so that I can train in the order the gym allows.\n• A sticky row has one tab per exercise, all the same size. Each shows the name (cut off with dots when long), the primary muscle underneath, and on the right \"done/total sets\", a green ✓ once rated, or \"Skipped\".\n• Only the selected exercise page is shown.",
+  "number": 53
+ },
+ {
+  "title": "Gym for the workout",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want the right gym used, so that weights and steps match the equipment.\n• The gym is chosen before the workout starts. The Gym row in the start popup shows the default and opens a list of gyms to change it. The workout screen itself shows no gym bar.\n• Default: the gym I am at, otherwise the last used gym, otherwise the first gym. Starting from Home or the plan card uses the default.\n• With no gym created, the row reads \"No gym yet · using the default\" and the workout runs without machines.",
+  "number": 52
+ },
+ {
+  "title": "Build the workout from the plan",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want the workout ready with my sets and weights, so that I only have to lift.\n• Exercises come from the next plan day, with sets, reps and weight taken from the plan's current cycle week.\n• Each exercise gets its sets in order: warm-up sets, top sets, then back-off or working sets (P-15).\n• If the plan has a weight, warm-up sets ramp from 40% to 80% of it. Top and back-off sets use the plan weight.\n• In a progression plan (Epic 8) the weights and the extra or missing set come from the last rating of that exercise.\n• Rest time per exercise comes from its difficulty.\n• The header shows the day name, a Deload, AMRAP or Rest week pill when it applies, the elapsed time, and a \"⋯\" menu.",
+  "number": 51
+ },
+ {
+  "title": "Start choices",
+  "epic": "Workout",
+  "column": "done",
+  "text": "As a user, I want to choose how to start, so that I can follow my plan, switch plan, or just log.\n• With no workout running, the Workout tab shows the active plan card at the top (plan name and Active label, a cycle progress bar with \"Week 5 of 8\" and the week type, a pill per day with a check on finished days and a green outline on the next day, then \"Next: Legs\" and a small green Continue button), and the workout history underneath (HI-1).\n• The plan card's Continue button starts the next training directly, with no popup. In a rest week it is replaced by \"Next week\".\n• The round + button opens a Start workout popup with a Gym row (W-3) and three choices: Continue with my plan, Start a new plan and Just log a workout.\n• Continue with my plan shows \"Next: Legs · 5-day split\". It is disabled when there is no plan, no day left, or it is a rest week.\n• Start a new plan lists all plans. Choosing one makes it the only active plan at week 1 and starts its first day.\n• Just log a workout opens an empty workout (W-18).\n• The Start workout button on Home always continues the current plan without this popup (H-3).\n• While a workout runs, the Workout tab shows that workout and the + button is hidden, except in a logged workout where it adds an exercise.",
+  "number": 50
+ },
+ {
+  "title": "Plates",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to list the plates a gym has, so that bar weights can step by the smallest plate.\n• Plates are per gym and shared by all bar types in it.\n• A Plates popup shows each plate as a chip with its color dot, and a + chip that becomes an inline field and opens the number pad.\n• After ✓ the plate is added and a color popup opens with ten colors and None, Remove plate and Cancel. Tapping a color confirms.\n• The unit of the plates (kg or lbs) is set in the popup.",
+  "number": 49
+ },
+ {
+  "title": "Weight stack",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to enter exactly which weights a machine, cable tower or dumbbell rack has, so that logging and progression match reality.\n• A Weights popup has a kg or lbs switch, a range builder (Min, Max, Interval with an Add range button), a single number field with an Add button, and the list of weights as chips. Tapping a chip removes it.\n• The user never types a comma separated list.\n• The list feeds the number pad quick-pick in the workout and the next-weight steps in Epic 8.",
+  "number": 48
+ },
+ {
+  "title": "Equipment editor",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to describe a machine, so that I can tell similar machines apart.\n• Back label \"Equipment\". Fields: Photo, Name, Supplier and Type.\n• Photo uses the camera, is resized, and offers Retake and Remove.\n• Types are Machine, Cables, Smith machine, Trap bar, Barbell, EZ bar, Dumbbells, Resistance bands and Body weight.\n• Machine, Cables and Dumbbells show a Weights row (G-6). Barbell, Smith machine, Trap bar and EZ bar show a Plates row (G-7).\n• Equipment named like an exercise, for example a second lat pulldown from another supplier, is offered as a choice in the workout (W-6).",
+  "number": 47
+ },
+ {
+  "title": "Equipment list",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to list the equipment in a gym, so that workouts use its weights.\n• Each row shows a thumbnail, the name, the supplier and the type. + adds equipment. Swiping a row right removes it.",
+  "number": 46
+ },
+ {
+  "title": "Location and detection",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want the app to know when I am at a gym, so that it picks the right gym and equipment for my workout.\n• A Location row opens a popup with \"Use my current location\", a \"Detect me within\" radius from 50 to 1000 m in steps of 50, and Remove location.\n• The app asks for location permission the first time the Gyms list opens, and again when I tap \"Use my current location\". Without permission or a position, no gym is marked as \"You're here\" and everything else keeps working.\n• The default gym for a workout is the gym I am at, otherwise the last gym I used, otherwise the first gym.",
+  "number": 45
+ },
+ {
+  "title": "Gym editor",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to edit a gym, so that it matches the real place.\n• Fields: Name, Location (G-3) and the equipment list (G-4). The screen saves when I leave it.",
+  "number": 44
+ },
+ {
+  "title": "Gym list",
+  "epic": "Gyms and equipment",
+  "column": "done",
+  "text": "As a user, I want to see my gyms, so that I can manage where I train.\n• Library, Gyms lists each gym with \"N machines · N suppliers\".\n• A green \"You're here\" shows on the gym whose location is within its detection radius of my current position.\n• + adds a gym. Tapping a gym opens it.",
+  "number": 43
+ },
+ {
+  "title": "Graphs tab",
+  "epic": "Exercise library",
+  "column": "done",
+  "text": "As a user, I want graphs of an exercise, so that I can see progress.\n• Two graphs: top weight per session, and total volume (weight × reps) per session. Each shows the latest value and the change since the first session, for example \"+12.5 kg since 7 Oct\".\n• For exercises without weight, the graphs show best set reps and total reps.\n• With fewer than two sessions it says there is not enough history yet.",
+  "number": 42
+ },
+ {
+  "title": "History tab",
+  "epic": "Exercise library",
+  "column": "done",
+  "text": "As a user, I want to see every workout that used an exercise, so that I can follow how it went.\n• Rows are newest first with a count such as \"7 workouts\".\n• Each row shows the date, a week type pill (Deload, AMRAP, Rest) when it applies, a context line, a one-line summary such as \"4 sets · 85 kg · 8 reps\", and a colored difficulty label.\n• The context line reads \"Plan: 5-day split · Push · Week 4\" or \"Logged workout\" when it came from a free log.\n• Tapping a row opens its sets (weight × reps). Only one row is open at a time.",
+  "number": 41
+ },
+ {
+  "title": "Instructions tab",
+  "epic": "Exercise library",
+  "column": "done",
+  "text": "As a user, I want to write how an exercise is done, so that I can read it in the workout.\n• A text box holds the steps, one step per line. Blank lines are dropped.\n• The same text shows as numbered steps in the Guide tab during a workout. If there is no text, a short generic hint shows.\n• Renaming an exercise keeps its instructions under the new name.\n• Every starter exercise comes with four short steps.",
+  "number": 40
+ },
+ {
+  "title": "Details tab",
+  "epic": "Exercise library",
+  "column": "done",
+  "text": "As a user, I want to describe an exercise, so that filters, rest times and defaults work.\n• Fields: Name, Equipment (Machine, Cables, Smith machine, Trap bar, Barbell, EZ bar, Dumbbells, Resistance bands, Body weight), Primary muscle (one), Secondary muscles (any), and Difficulty.\n• Muscles: Traps, Front delts, Side delts, Rear delts, Chest, Upper back, Lats, Abs, Biceps, Triceps, Forearms, Lower back, Abductors, Adductors, Glutes, Quads, Hamstrings, Calves.\n• Difficulty sets the rest time in a workout: Easy 1:00, Medium 1:30, Hard 3:00.\n• Equipment, muscles and difficulty are chosen from menus. The screen saves when I leave it. A new exercise with no name is discarded.\n• There is no delete button yet (see Open questions).",
+  "number": 39
+ },
+ {
+  "title": "Exercise list",
+  "epic": "Exercise library",
+  "column": "done",
+  "text": "As a user, I want to find any exercise fast, so that I can open or edit it.\n• The list is sorted by name. Each row shows the name and \"Equipment · Primary muscle · Secondary muscles\", with an arrow.\n• A search box filters by name as I type. A Muscle button and an Equipment button open a menu with All and every option, and a count line reads for example \"2 exercises\". With no match it says \"No exercises match.\"\n• A muscle filter matches the primary muscle and the secondary muscles.\n• A back label \"‹ Library\" returns to the Library. Filters stay set while I switch tabs, and reset when the app restarts.\n• + adds a new exercise.",
+  "number": 38
+ },
+ {
+  "title": "Exercise finder",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to search my library when adding an exercise, so that I find it quickly.\n• The finder has a name search, a Muscle button and an Equipment button, plus a count such as \"24 exercises\".\n• Muscle and Equipment open a menu with All and every option. A muscle matches the primary and the secondary muscles.\n• The finder has its own filters, separate from the Exercises screen.",
+  "number": 37
+ },
+ {
+  "title": "Set types",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a lifter, I want to plan warm-up, top and back-off sets, so that a heavy lift is prepared and finished properly.\n• The popup has Warm-up sets (0 to 10), Top sets (0 to 3) and a third row for the remaining sets that is called Working sets, or Back-off sets when there is a top set.\n• Example: back squat with 5 warm-up, 1 top and 4 back-off sets. Triceps pushdown with 4 working sets.\n• Warm-up and top sets stay the same every week. The remaining sets follow the week's sets.",
+  "number": 36
+ },
+ {
+  "title": "Exercise popup",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want one popup to add or edit an exercise in a day, so that adding and editing feel the same.\n• An Exercise row opens the exercise finder (P-16).\n• For cycle plans, week buttons Week 1 to Week N switch which week's Sets, Reps and Weight (kg, 2.5 steps) are edited. In % of max the weight is calculated and not typed.\n• \"Weight from\" has None, Bench, Squat, Deadlift and Press, and links the exercise to that max.\n• Warm-up sets and Top sets are set once for the exercise (P-15).",
+  "number": 35
+ },
+ {
+  "title": "Day editor",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to edit one day, so that I can choose its exercises.\n• The screen has the back label \"Day\", a name field and the list of exercises. Each row shows the exercise name and a summary such as \"5 warm-up · 1 top · 4 × 8\" or \"4 × 8 · 80 kg\".\n• + adds an exercise. Swiping a row right removes it.",
+  "number": 34
+ },
+ {
+  "title": "Days list",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to manage the days of a plan, so that I can build my split.\n• Each day row shows its name and the number of exercises. + adds a day. Swiping a row right removes it.\n• Rows show a drag handle for reordering. The mockup shows the handle but does not reorder, so reordering by dragging is required in the app.\n• A new day with no name and no exercises is dropped. A day with exercises but no name becomes \"New day\".",
+  "number": 33
+ },
+ {
+  "title": "Progression: Feedback",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to say how each exercise felt and let the app adjust next time, so that I progress without a formula.\n• Progression Feedback shows the list of ratings. Each row shows the rating name and what happens next time.\n• A + adds a rating. Tapping a rating opens a popup with its name, a choice of five actions and a Delete button.\n• The actions are Next weight up, Add a set, No change, Remove a set and Next weight down. The rules are in Epic 8.\n• Defaults: Easy is Next weight up, Just right is Add a set, Hard is No change, Too hard is Remove a set.\n• A short note in the popup explains the weight steps and the one-extra-set rule.",
+  "number": 32
+ },
+ {
+  "title": "Lift maxes",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want my maxes stored once, so that plans and goals share them.\n• Four maxes: Bench press 162.5, Squat 170, Deadlift 215 and Overhead press 85 kg in the mockup (placeholders).\n• Steppers move a max in 2.5 kg steps.\n• A max can be changed by the stepper or by an AMRAP week (Epic 8). Goal rings on Home and the Max tab in Progress use the same values.",
+  "number": 31
+ },
+ {
+  "title": "Progression: % of max",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want weights calculated from my maxes, so that each week gets heavier on a schedule.\n• % of max works only in Cycle mode, so Ongoing is disabled. Selecting it on an ongoing plan changes it to a 4-week cycle, which can then be changed.\n• Lift buttons Bench, Squat, Deadlift and Press each show a stepper for the max (P-10).\n• A list has one row per cycle week showing sets × reps, the percent and the weight in kg, rounded to the nearest 2.5 kg. Tapping a row opens a popup with Sets, Reps and % of max.\n• When the cycle gets longer, new weeks copy the last week. Deload and AMRAP weeks do not change.\n• Default weeks: 4 × 8, 4 × 6, 4 × 5, 3 × 5.",
+  "number": 30
+ },
+ {
+  "title": "Progression: None",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want a plan without automatic progression, so that I set the weights myself.\n• None is the default progression. Weights come from what I set per exercise, or from my last session (see Epic 8).",
+  "number": 29
+ },
+ {
+  "title": "AMRAP week",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want one week where I test my strength, so that my maxes follow my real strength.\n• In Cycle mode a stepper picks the AMRAP week number, or None, with the same rules as P-6.\n• The AMRAP behavior during the workout and after the week is in Epic 8.",
+  "number": 28
+ },
+ {
+  "title": "Deload week or rest week",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to mark one week of the cycle as a deload or a rest week, so that I recover on schedule.\n• In Cycle mode a stepper picks the week number, or None.\n• Once a week is chosen, a switch below it picks Deload or Rest week, and the row label changes to match.\n• A deload week is a label only. Its sets, reps and weights are whatever is set for that week. It is marked in the workout header, the plan card, the history and the calendar.\n• A rest week has no training. Home shows the rest week state (H-9), the Workout tab disables \"Continue with my plan\", and the calendar shows a grey band (C-4).\n• The deload or rest week and the AMRAP week cannot be the same week. Picking a taken week clears the other.\n• If the cycle length is reduced below a chosen week, that week becomes None. Raising the length does not bring it back.",
+  "number": 27
+ },
+ {
+  "title": "Cycle length",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to run a plan as an ongoing routine or a cycle of weeks, so that it matches how I train.\n• Cycle has two modes: Ongoing and Cycle.\n• In Cycle mode a Length stepper sets 1 to 52 weeks. Switching from Ongoing to Cycle starts at 8 weeks.\n• A cycle that ends starts again at week 1 and adds one to \"cycles done\".",
+  "number": 26
+ },
+ {
+  "title": "Collapsible sections",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want the editor to stay short, so that I do not scroll through everything.\n• Below the name are three sections: Cycle, Progression and Days. Each is a bar with a title, a one-line summary and an arrow.\n• Only one section is open at a time. Opening one closes the other. Tapping the open one closes it.\n• Summaries: Cycle reads \"8 weeks · Deload week 4 · AMRAP week 8\" or \"Ongoing\"; Progression reads None, % of max or Feedback; Days reads \"5 days\".\n• Days is open when the editor opens.",
+  "number": 25
+ },
+ {
+  "title": "Name and active switch",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to name a plan and make it the active one, so that Home follows it.\n• The name field and the Active plan switch stay visible at the top of the editor.\n• Switching a plan on makes it the only active plan and rebuilds Home and the Workout tab for it.",
+  "number": 24
+ },
+ {
+  "title": "Create a plan",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to create a plan, so that I can build my own training.\n• + opens an empty editor. A plan with no name is discarded when I leave.\n• A new plan is not active until I switch it on.",
+  "number": 23
+ },
+ {
+  "title": "Plan list",
+  "epic": "Plans",
+  "column": "done",
+  "text": "As a user, I want to see all my plans, so that I can pick and manage them.\n• The Plans tab lists every plan with its days, for example \"Push · Pull · Legs · Upper · Arms\".\n• A second line reads \"N-week cycle · X cycles done\" or \"Ongoing\".\n• The active plan shows a green progress bar with \"Week 5 of 8\" and an Active label.\n• Tapping a plan opens its editor. The + button creates a new plan.",
+  "number": 22
+ },
+ {
+  "title": "Open a workout from the calendar",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want to tap a day to see that workout, so that I can review what I did.\n• Tapping a day with a workout opens the workout detail (HI-2) on top of the calendar. Its Close button returns to the calendar.\n• If there are two workouts on one day, the newest opens.\n• Tapping a day without a workout does nothing.",
+  "number": 21
+ },
+ {
+  "title": "Pain markers",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want days with pain marked, so that I can see when something hurt.\n• A day whose workout has pain entries shows a second, red dot next to the workout dot.",
+  "number": 20
+ },
+ {
+  "title": "Rest weeks",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want rest weeks visible on the calendar, so that I know when I planned to rest.\n• Every day of a rest week sits on a grey rounded band across Monday to Sunday, in past, current and upcoming weeks.\n• Which week of the cycle a date belongs to is worked out from the active plan: the plan's current week is anchored to the real current week, and each week before or after follows the cycle, wrapping at the cycle length.",
+  "number": 19
+ },
+ {
+  "title": "Dots by week type",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want to tell normal, deload and AMRAP days apart, so that I can see how my cycle went.\n• A day with a workout shows a dot under its number: green for a normal week, blue for a deload week, orange for an AMRAP week.\n• A day with a free logged workout (no plan) shows a green dot.\n• The legend explains Normal, Deload, AMRAP, Rest week and Pain.",
+  "number": 18
+ },
+ {
+  "title": "Month grid",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want months listed one under the other, so that I can scroll through my history.\n• Each month shows its name, a line such as \"12 workouts · 4.7 per week\", and a 7-column grid of days.\n• Workouts per week is the number of workouts divided by weeks elapsed in that month (full month for past months, days so far for the current month).\n• A future month reads \"No workouts yet\".\n• Opening the calendar scrolls to the current month. The Today button scrolls back to it. Today's number is green and bold.",
+  "number": 17
+ },
+ {
+  "title": "Open the calendar",
+  "epic": "Calendar",
+  "column": "done",
+  "text": "As a user, I want to open a full calendar from Home, so that I can look back at my training.\n• Tapping the week ribbon on Home opens a tall bottom sheet.\n• The header has Close (green, left) and Today (green, right), and stays in place while scrolling.\n• Under it sit the weekday letters Mo to Su (Monday first) and a legend.",
+  "number": 16
+ },
+ {
+  "title": "Rest week",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want Home to show that this is a rest week, so that I do not expect a workout.\n• When the active plan's current week is a rest week, the card reads \"Rest week, Week N of M. No training planned. Recover well.\" with a \"Next week\" button.\n• \"Next week\" ends the rest week: it adds a \"Rest week N complete\" row to the history, moves the plan to the next week, and Home shows the next training.",
+  "number": 15
+ },
+ {
+  "title": "Week complete",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to know when all days of the week are done, so that I can plan the next week.\n• When no planned day is left, the card reads \"Week complete, No sessions left this week\" with a \"Plan next week\" button. What the button opens is not designed yet.",
+  "number": 14
+ },
+ {
+  "title": "No active plan",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a new user, I want a clear next step, so that I can get started.\n• With no active plan the card says so and shows a \"Choose a plan\" button that opens the Plans tab.",
+  "number": 13
+ },
+ {
+  "title": "Goals card",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to see how close I am to my strength goals, so that I stay motivated.\n• Three green rings show Bench press, Squat and Deadlift: the percentage, the current max and the goal, for example \"162.5 / 200 kg\".\n• The current max is the same value as the max used by the plan (see P-10). When an AMRAP week raises a max, the ring updates.\n• An \"Edit\" link opens a goal editor. The editor is not designed yet (see Open questions).",
+  "number": 12
+ },
+ {
+  "title": "Select another day",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to pick a different day from the plan, so that I can train what fits today.\n• \"Select another day\" opens a bottom sheet listing every day not yet done this week. Each row shows the day name, its first two exercises, and a label: Up next, Planned or Skipped.\n• Choosing a day makes it the next training, sets its status to planned, closes the sheet and shows a toast.",
+  "number": 11
+ },
+ {
+  "title": "Skip day",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to skip a planned day, so that the plan moves on when I cannot train.\n• \"Skip day\" marks the next day as skipped and the following planned day becomes the next training.\n• A toast says which day was skipped.",
+  "number": 10
+ },
+ {
+  "title": "Next training card",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want the next planned day shown with its main exercises, so that I can start without thinking.\n• The card title reads \"Next training\" followed by the day name.\n• A line shows the estimated time, total sets and number of exercises, for example \"~68 min · 27 sets · 6 exercises\". Estimated minutes are total sets times 2.5, rounded.\n• \"Main exercises\" lists the top 3 exercises by number of sets, each with its set count.\n• A green \"Start workout\" button builds the workout from the next plan day (W-2) and opens the Workout tab. It never shows a popup.\n• While a workout is running the button reads \"Continue workout\" and returns to it.",
+  "number": 9
+ },
+ {
+  "title": "Sessions done",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to see how far I am in this week's plan, so that I know what is left.\n• The top right shows \"N of M sessions done\", where M is the number of days in the active plan.\n• N counts finished plan workouts since the plan's current week started. A second plan workout on the same day counts as another session.\n• Without an active plan it reads \"No active plan\". In a rest week it reads \"Rest week\".",
+  "number": 8
+ },
+ {
+  "title": "Week ribbon",
+  "epic": "Home",
+  "column": "done",
+  "text": "As a user, I want to see this week at a glance, so that I know which days I trained.\n• A strip shows Monday to Sunday of the current week with the date numbers and the weekday.\n• A green dot sits under every day with a workout. Today has a small bar marker.\n• Tapping the strip opens the calendar (C-1).",
+  "number": 7
+ },
+ {
+  "title": "Toasts and sheets",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want short confirmations and consistent popups, so that I always know what happened.\n• Toasts appear above the tab bar and above sheets, and disappear after a short time.\n• Sheets slide up from the bottom, sit above the sticky exercise tabs in a workout, and use the shared header (Cancel, title, ✓).",
+  "number": 6
+ },
+ {
+  "title": "Splash screen",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want to see the app's logo when it starts, so that the app feels finished.\n• The wordmark logo (\"1 MORE REP\", green and white with a black outline) is centered at about 72% of the screen width.\n• The background is the app background color for the current theme.\n• The logo is a PNG with a transparent background. The round badge logo is the app icon.",
+  "number": 5
+ },
+ {
+  "title": "Local storage",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want everything saved on my phone, so that the app works at the gym without signal and keeps my history.\n• Plans, days, exercises, gyms, equipment, workouts, history, pain entries, weigh-ins, profile and settings are stored in SQLite.\n• Data survives closing the app and restarting the phone.\n• An unfinished workout is saved continuously, so it can be resumed after the app is closed.\n• Photos of equipment are stored as resized image files, not inside the database.",
+  "number": 4
+ },
+ {
+  "title": "Custom number pad",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want to enter weights and reps with a big number pad and quick-pick values, so that I can log with one thumb between sets.\n• Tapping a weight, reps or other number field opens a full-screen pad under the status bar.\n• Top bar: Cancel on the left (green), the field label in the center.\n• Above the keys is a scrollable list of selectable values. Tapping one fills the number. The list depends on the field: the plates in the gym, the machine's weight stack, reps 1 to 20, interval presets, or steps of 2.5 kg or 5 lbs.\n• A number row shows the typed number exactly centered, a blinking caret, the unit to its right, and a green ✓ button on the right.\n• Keys are 3 columns of rounded buttons, with a dot key and a backspace key. The dot key is blank for whole-number fields (reps, lbs fields), and works for kg and plate sizes.\n• ✓ confirms and closes. Cancel closes without changing the value.",
+  "number": 3
+ },
+ {
+  "title": "Units",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want to choose kg or lbs, so that weights show in the unit I use.\n• Profile has a Unit switch with kg and lbs. The default is kg.\n• Weights are stored in kg. Display converts to lbs: one decimal in kg, whole numbers in lbs.\n• Machines and plates keep their own unit (kg or lbs) for their weight lists. See Open questions for how the app-wide unit applies.",
+  "number": 2
+ },
+ {
+  "title": "Theme",
+  "epic": "Foundations",
+  "column": "done",
+  "text": "As a user, I want the app to follow my phone's light or dark mode, or let me force one, so that it is comfortable to read.\n• The default is System, which follows the phone.\n• Profile offers System, Light and Dark. The choice applies to the whole app immediately.\n• All colors come from the design tokens, with no hard-coded colors in screens.",
+  "number": 1
+ }
+]
