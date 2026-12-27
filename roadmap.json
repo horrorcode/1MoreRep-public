@@ -1,7 +1,7 @@
 [
  {
   "title": "Day 1",
-  "epic": "",
+  "epic": "Plans",
   "column": "planned",
   "text": "Steps to reproduce\n1. Create a new plan.\n2. Add the first day.\n\nActual result\nThe day shows as \"Day 1 Day 1\". The app puts \"Day 1\" in front of the name, and the default name is also \"Day 1\".\n\nExpected result\n\"Day 1\" is shown only once. A new day has an empty name, so only the prefix \"Day 1\" shows until the user types a name, for example \"Day 1 Push\".",
   "number": 91
