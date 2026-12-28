@@ -40,7 +40,7 @@
 <li><a href="#home">Home</a></li>
 <li><a href="#plans">Plans</a></li>
 <li><a href="#workout">Logging a workout</a></li>
-<li><a href="#rating">Rating and progression</a></li>
+<li><a href="#rating">Progression and rating</a></li>
 <li><a href="#after">Reports and history</a></li>
 <li><a href="#library">Library</a></li>
 <li><a href="#progress">Progress and calendar</a></li>
@@ -107,12 +107,12 @@
 <div class="mrow wide"><div>
 <ol class="steps-list">
 <li>On <b>Plans</b>, tap <span class="kbd">+</span> for a new plan. Tap a plan card to open it.</li>
-<li>Use the day tabs across the top. Tap <b>+ Add day</b> for a new day and give it a name.</li>
+<li>Use the day tabs across the top. Tap <b>+ Add day</b> for a new day. A name for it is optional.</li>
 <li>Tap <span class="kbd">+</span> to add an exercise from the exercise library. The body figure lights up the muscles that day trains.</li>
-<li>Tap an exercise card to set how many sets of each kind it has, and its rest time.</li>
+<li>Tap an exercise card to set its sets, reps and weights, and its rest time.</li>
 <li>Tap the <b>&#8943;</b> menu at the top to open the plan settings: active plan, cycle, progression and delete. The plan's name is at the top of the page; a new plan is saved once it has a name.</li>
 </ol>
-<p>Each exercise card shows the kind of set, the number of sets, reps and weight, for example <i>Working, 6 sets, 8 reps, 85 kg</i>.</p>
+<p>Each exercise card shows one line per kind of set with sets, reps and weight, for example <i>Working, 6 sets, 8 reps, 85 kg</i>. Tap a number to change it.</p>
 <h3>Set types</h3>
 <ul>
 <li><b>Warm-up</b> sets get you ready for the heavy work.</li>
@@ -120,7 +120,14 @@
 <li><b>Back-off</b> sets follow the top set at a lighter weight.</li>
 <li><b>Working</b> sets are plain sets at one weight, when you do not need the other kinds.</li>
 </ul>
-<p>Use <b>+ Add set type</b> on the exercise to mix them, and <b>Weight from</b> to base the weight on one of your tracked maxes instead of a fixed number. <b>Skip rest at warm-ups</b> turns off the rest timer for warm-up sets.</p>
+<p>Use <b>+ Add set type</b> on the exercise to mix them. Swipe a set type to the right to remove it. <b>Skip rest at warm-ups</b> turns off the rest timer for warm-up sets.</p>
+<h3>Weight setup</h3>
+<p>Every set can have its own weight and reps. In a plan without percent of max, open the exercise and choose <b>Weight setup</b>:</p>
+<ul>
+<li><b>Per set</b>: type the weight and reps of each set, for example 20, 25 and 30 kg.</li>
+<li><b>Steps</b>: set the reps, the start weight and how much to add per set. The app fills in the sets.</li>
+</ul>
+<p>In a percent of max plan, each kind of set has its own reps, starting percent and weekly increase, and <b>Weight from</b> chooses which tracked max is used. Your maxes are set under <b>Library &rsaquo; Max</b>. Warm-up sets you have not filled in are calculated by the app.</p>
 </div>
 <div class="figs">
 <figure class="fig"><img src="img/plan-editor.webp" alt="The plan editor with a day, the muscle figure and the exercises" width="540" height="1200" loading="lazy"><figcaption>Plan editor</figcaption></figure>
@@ -140,10 +147,10 @@
 </table>
 <p>Choose which week is the <b>Rest week</b> (or deload) and which is the <b>Test week</b>. The calendar colors each week type, so you can see the cycle at a glance.</p>
 <h3>How weights move: progression</h3>
-<p>The plan's <b>Progression</b> setting chooses between two approaches:</p>
+<p>The plan's <b>Progression</b> setting chooses how the weights move. With <b>None</b> you change them yourself. Otherwise choose:</p>
 <ul>
 <li><b>Percent of max</b>: the weight is always worked out from your tracked max, so it is never changed by hand.</li>
-<li><b>Feedback</b>: after each exercise you say how it felt and the app adjusts the next session. More in <a href="#rating">Rating and progression</a>.</li>
+<li><b>Reps</b>: the app looks at the reps you do and moves the weight or adds a set. More in <a href="#rating">Progression and rating</a>.</li>
 </ul>
 </div>
 <div class="figs"><figure class="fig"><img src="img/plan-cycle.webp" alt="The plan settings with an 8 week cycle, a rest week and a test week" width="540" height="1200" loading="lazy"><figcaption>Cycle settings</figcaption></figure>
@@ -161,7 +168,7 @@
 <li>Tap the check mark to finish a set. Sets are ticked from the top down, so your log matches what you did, and a set needs a weight and reps first.</li>
 <li>After every set except the last, the <b>rest timer</b> starts. Tap <b>+30 s</b> for more time or <b>Skip</b> to carry on. It notifies you when time is up, even if your phone is in your pocket, and turns red when you go over.</li>
 <li>Tap <b>+ Add set</b> under the sets to add a warm-up, top or back-off set.</li>
-<li>When all sets of an exercise are ticked, the app asks <b>How hard was it?</b> (see the next section) and moves on.</li>
+<li>When all sets of an exercise are ticked, the app asks <b>How hard was it?</b> and moves on.</li>
 </ol>
 <h3>The workout menu</h3>
 <p>Tap the <b>&#8943;</b> button at the top right during a workout:</p>
@@ -169,6 +176,7 @@
 <li><b>Replace exercise</b> swaps in another exercise, for example when a machine is taken.</li>
 <li><b>Skip exercise</b> leaves it out of today's workout.</li>
 <li><b>Add pain</b> logs a muscle or a joint, with an optional note, against the exercise.</li>
+<li><b>Not feeling well</b> marks the whole workout, with a small note. It shows with a yellow dot and does not count against you.</li>
 <li><b>Finish workout</b> saves everything to your history.</li>
 <li><b>Cancel workout</b> throws the whole workout away.</li>
 </ul>
@@ -189,17 +197,17 @@
 </section>
 
 <section class="msec" id="rating">
-<h2>5. Rating and progression</h2>
-<p>With a feedback plan, the app does the progressing. After you finish an exercise it asks <b>How hard was it?</b> Your answer does one thing to the next session:</p>
+<h2>5. Progression and rating</h2>
+<p>With <b>Reps</b> progression your goal is the reps in the plan added together, without warm-ups. A plan with 8, 10 and 12 reps has a goal of 30.</p>
 <div class="mrow"><div>
 <table class="tbl">
-<tr><th>You say</th><th>Next time</th></tr>
-<tr><td><span class="pill easy">Easy</span></td><td>Move to the next weight up.</td></tr>
-<tr><td><span class="pill right">Just right</span></td><td>Add a set.</td></tr>
-<tr><td><span class="pill hard">Hard</span></td><td>No change.</td></tr>
-<tr><td><span class="pill too">Too hard</span></td><td>Remove a set.</td></tr>
+<tr><th>What happens</th><th>The app does</th></tr>
+<tr><td>Goal reached 2 workouts in a row</td><td>Moves to the next weight up.</td></tr>
+<tr><td>At most 75% of the goal 2 workouts in a row</td><td>Moves to the next weight down.</td></tr>
+<tr><td>Goal not reached and total kg not going up 3 workouts in a row</td><td>Adds a set, up to 5 sets.</td></tr>
 </table>
-<p>Weight and sets never both change at once, so you always know what moved. The next weight is one your equipment really has: the next plate step for a barbell, the next weight on a cable stack or the next dumbbell on your own rack. This is why it helps to <a href="#library">set up your gym and machines</a>.</p>
+<p>You can change these numbers in the plan settings. The new weight is written on your plan, where you can change it. It is one your equipment really has: the next plate step for a barbell, the next weight on a cable stack or the next dumbbell on your own rack. This is why it helps to <a href="#library">set up your gym and machines</a>. Workouts marked <b>Not feeling well</b> and deload, AMRAP and max-test weeks do not count.</p>
+<p>After every exercise the app asks <b>How hard was it?</b> Your answer is saved in your history. It does not change your weights.</p>
 <div class="tip"><p>Your tracked maxes only go up. They update after an AMRAP or max-test week when you set a new best, and they are never lowered automatically.</p></div>
 </div>
 <div class="figs"><figure class="fig"><img src="img/rating.webp" alt="The How hard was it sheet with Easy, Just right, Hard and Too hard" width="540" height="1200" loading="lazy"><figcaption>Rate the exercise</figcaption></figure></div>
@@ -211,12 +219,12 @@
 <div class="mrow wide"><div>
 <p>When you finish a workout, the <b>workout report</b> opens. It shows the duration, number of sets and total volume, and the diamonds you earned for personal-record milestones. Three tabs go deeper:</p>
 <ul>
-<li><b>Exercises</b>: each exercise with its rating and how the next session will change, for example <i>+15 kg</i> or <i>&minus;1 set</i>.</li>
+<li><b>Exercises</b>: each exercise with your rating and the change from last time, for example <i>+15 kg</i> or <i>&minus;1 set</i>.</li>
 <li><b>Muscles</b>: a body figure and the share of sets each muscle got.</li>
 <li><b>Pain</b>: anything you logged during the workout.</li>
 </ul>
 <h3>History</h3>
-<p>The <b>Workout</b> tab lists your past sessions, newest first. Deload and AMRAP weeks have a badge, and a red dot marks a day with pain. Tap a session to see every set with its weight, reps and estimated 1 rep max.</p>
+<p>The <b>Workout</b> tab lists your past sessions, newest first. Deload and AMRAP weeks have a badge, a red dot marks a day with pain and a yellow dot a workout where you were not feeling well. Tap a session to see every set with its weight, reps and estimated 1 rep max.</p>
 <ul>
 <li><b>View report</b> opens the report for that session again.</li>
 <li><b>Edit start/stop time</b> fixes the duration if you forgot to finish on time.</li>
@@ -276,12 +284,12 @@
 <p>Open <b>Library &rsaquo; Progress</b>. Four tabs:</p>
 <ul>
 <li><b>Body weight</b>: your weigh-ins as a line.</li>
-<li><b>Max</b>: estimated 1 rep max over time for bench press, back squat, deadlift and overhead press, with your goal.</li>
+<li><b>Max</b>: estimated 1 rep max over time for bench press, back squat, deadlift and overhead press, with your goal. A workout where you were not feeling well does not pull the line down.</li>
 <li><b>Exercises</b>: training days per month, and for each exercise its latest weight and what changed.</li>
 <li><b>Pain</b>: which muscles and joints complain most often.</li>
 </ul>
 <h3>Calendar</h3>
-<p>Tap the week strip on Home to open the calendar. Each day with a workout gets a dot: green for a normal week, blue for deload, orange for AMRAP and purple for a max test. A red dot marks pain, and rest weeks are shaded. Tap a day to see exactly what you lifted. <b>Today</b> jumps back to now.</p>
+<p>Tap the week strip on Home to open the calendar. Each day with a workout gets a dot: green for a normal week, blue for deload, orange for AMRAP and purple for a max test. A red dot marks pain, a yellow dot marks not feeling well, and rest weeks are shaded. Tap a day to see exactly what you lifted. <b>Today</b> jumps back to now.</p>
 </div>
 <div class="figs">
 <figure class="fig"><img src="img/progress.webp" alt="The Progress page on the Exercises tab" width="540" height="1200" loading="lazy"><figcaption>Progress</figcaption></figure>
