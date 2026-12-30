@@ -122,7 +122,7 @@
 </ul>
 <p>Use <b>+ Add set type</b> on the exercise to mix them. Swipe a set type to the right to remove it. <b>Skip rest at warm-ups</b> turns off the rest timer for warm-up sets.</p>
 <h3>Weight setup</h3>
-<p>Every set can have its own weight and reps. In a plan without percent of max, open the exercise and choose <b>Weight setup</b>:</p>
+<p>Every set can have its own weight and reps. In a plan without percent of max, and for exercises without a max when Performance is on next to it, open the exercise and choose <b>Weight setup</b>:</p>
 <ul>
 <li><b>Per set</b>: type the weight and reps of each set, for example 20, 25 and 30 kg.</li>
 <li><b>Steps</b>: set the reps, the start weight and how much to add per set. The app fills in the sets.</li>
@@ -139,7 +139,7 @@
 <p>In the plan settings, open <b>Cycle</b> and choose <b>Ongoing</b> (no fixed length) or <b>Cycle</b> (a set number of weeks). A cycle can include special weeks:</p>
 <table class="tbl">
 <tr><th>Week</th><th>What happens</th></tr>
-<tr><td><b>Normal</b></td><td>The sets, reps and weights from your plan.</td></tr>
+<tr><td><b>Normal</b></td><td>The sets and reps from your plan, starting from the weight you lifted last time.</td></tr>
 <tr><td><b>Deload</b></td><td>You keep training. Exercises linked to a max get a lower working weight so you can recover.</td></tr>
 <tr><td><b>Rest week</b></td><td>No training that week. Home shows a rest card.</td></tr>
 <tr><td><b>AMRAP</b></td><td>The last top set of each main lift becomes &quot;as many reps as possible&quot;. The app estimates a new 1 rep max from your best set.</td></tr>
@@ -149,8 +149,8 @@
 <h3>How weights move: progression</h3>
 <p>The plan's <b>Progression</b> setting chooses how the weights move. With <b>None</b> you change them yourself. Otherwise choose:</p>
 <ul>
-<li><b>Percent of max</b>: the weight is always worked out from your tracked max, so it is never changed by hand.</li>
-<li><b>Reps</b>: the app looks at the reps you do and moves the weight or adds a set. More in <a href="#rating">Progression and rating</a>.</li>
+<li><b>Percent of max</b>: the weight is always worked out from your tracked max, so it is never changed by hand. Switch on <b>Performance</b> below it to also use Performance for the exercises without a max.</li>
+<li><b>Performance</b>: the app looks at the reps you do and moves the weight or adds a set. More in <a href="#rating">Progression and rating</a>.</li>
 </ul>
 </div>
 <div class="figs"><figure class="fig"><img src="img/plan-cycle.webp" alt="The plan settings with an 8 week cycle, a rest week and a test week" width="540" height="1200" loading="lazy"><figcaption>Cycle settings</figcaption></figure>
@@ -164,6 +164,7 @@
 <div class="mrow wide"><div>
 <ol class="steps-list">
 <li>The exercises are tabs across the top, each with a count of finished sets. The open exercise lists its sets in order: warm-up, then top and back-off, or plain working sets.</li>
+<li>The <b>kg</b> boxes start with the weight you lifted last time on the same plan day, and the reps come from your plan. If you have changed the weight in the plan since, the plan's weight is shown. Exercises on percent of max are always worked out from your max, and <a href="#rating">Performance</a> can also bring back your reps.</li>
 <li>Tap a <b>kg</b> or <b>Reps</b> box to open the number pad. Common values are one tap away, and you can type any number.</li>
 <li>Tap the check mark to finish a set. Sets are ticked from the top down, so your log matches what you did, and a set needs a weight and reps first.</li>
 <li>After every set except the last, the <b>rest timer</b> starts. Tap <b>+30 s</b> for more time or <b>Skip</b> to carry on. It notifies you when time is up, even if your phone is in your pocket, and turns red when you go over.</li>
@@ -198,7 +199,8 @@
 
 <section class="msec" id="rating">
 <h2>5. Progression and rating</h2>
-<p>With <b>Reps</b> progression your goal is the reps in the plan added together, without warm-ups. A plan with 8, 10 and 12 reps has a goal of 30.</p>
+<p>With <b>Performance</b> progression your goal is the reps in the plan added together, without warm-ups. A plan with 8, 10 and 12 reps has a goal of 30.</p>
+<p>Lift more than the plan says and next time you see what you did, set by set: a plan of 50 kg for 3 &times; 8, done as 55 kg for 8, 7 and 6, comes back as 55 kg for 8, 7 and 6. Otherwise you see the plan. Lifting more than planned never counts as a bad workout, even with fewer reps, and lifting less never counts towards going up.</p>
 <div class="mrow"><div>
 <table class="tbl">
 <tr><th>What happens</th><th>The app does</th></tr>
@@ -206,7 +208,7 @@
 <tr><td>At most 75% of the goal 2 workouts in a row</td><td>Moves to the next weight down.</td></tr>
 <tr><td>Goal not reached and total kg not going up 3 workouts in a row</td><td>Adds a set, up to 5 sets.</td></tr>
 </table>
-<p>You can change these numbers in the plan settings. The new weight is written on your plan, where you can change it. It is one your equipment really has: the next plate step for a barbell, the next weight on a cable stack or the next dumbbell on your own rack. This is why it helps to <a href="#library">set up your gym and machines</a>. Workouts marked <b>Not feeling well</b> and deload, AMRAP and max-test weeks do not count.</p>
+<p>You can change these numbers in the plan settings. The new weight is written on your plan, where you can change it. It is one your equipment really has: the next plate step for a barbell, the next weight on a cable stack or the next dumbbell on your own rack. This is why it helps to <a href="#library">set up your gym and machines</a>. Workouts marked <b>Not feeling well</b> and deload, AMRAP and max-test weeks do not count, and they are also passed over when the app looks for what you lifted last time.</p>
 <p>After every exercise the app asks <b>How hard was it?</b> Your answer is saved in your history. It does not change your weights.</p>
 <div class="tip"><p>Your tracked maxes only go up. They update after an AMRAP or max-test week when you set a new best, and they are never lowered automatically.</p></div>
 </div>
